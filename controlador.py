@@ -1,28 +1,24 @@
 # Brahim Hanaoui Karbab - T0501 Aplicación de películas
 
+
 from PySide6.QtWidgets import QMessageBox
 
 
 class mi_controlador:
-    def __init__(self, modelo, vista):
         self.modelo = modelo
         self.vista = vista
+        self.vistaForm = vistaForm
 
         # Conectar el modelo con los datos del QListView
         self.vista.lista_peliculas.setModel(self.modelo.obtener_modelo())
 
         # Conectar los botones de la vista al controlador
-        self.vista.btn_agregar.clicked.connect(self.agregar_pelicula)
-        self.vista.btn_modificar.clicked.connect(self.modificar_pelicula)
         self.vista.btn_eliminar.clicked.connect(self.eliminar_pelicula)
 
     def agregar_pelicula(self):
-        if not self.modelo.agregar_pelicula(self.vista.input_peliculas.text()):
-            QMessageBox.warning(self.vista,
                         "Aviso",
                         "El nombre de la película no puede estar vacío."
                              )
-        self.vista.lista_peliculas.setModel(self.modelo.obtener_modelo())
 
     def eliminar_pelicula(self):
         indice = self.vista.lista_peliculas.currentIndex().row()
